@@ -1,0 +1,46 @@
+# Shared by every community. K, species, taxonomy and data paths belong to the dataset config,
+# which is merged over this file.
+
+# Model
+latent_dim:      128
+d_model:         128
+nhead:           4
+num_layers:      4
+dim_feedforward: 512
+dropout:         0.1
+k_mers:          1
+max_kmer_len:    1700      # must match between training and inference
+
+# Ablation switches
+quality_bias:    True      # attention biased by log P(base correct)
+rc_augment:      True      # random reverse complement of reads during training
+
+# Data
+val_split:   0.2
+num_workers: 8
+batch_size:  256
+seed:        42
+
+# Training (constant learning rate)
+device:       "cuda"
+max_epochs:   200
+lr:           0.00015
+weight_decay: 0.01
+grad_clip:    1.0
+
+beta_max:                 0.5
+beta_cycle_steps:         4200
+beta_warmup_steps:        2100
+lambda_taxo_max:          1.0
+lambda_taxo_warmup_steps: 4200
+
+# Monitoring
+log_every:           50
+val_every:           2
+epochs_to_plot:      [2, 10, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200]
+epochs_for_blast:    [2, 10, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200]
+blast_perc_identity: 90.0
+plot_max_points:     20000
+
+output_dir:   "checkpoints"
+results_root: "results"

@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# zymo_d6306.yaml — ZymoBIOMICS Microbial Community DNA Standard (D6306)
+# Eight bacteria; the two yeasts carry 18S and are invisible to 16S sequencing.
+# ──────────────────────────────────────────────────────────────────────────────
+base: base.yaml
+
+run_name: "zymo_d6306"
+train_dir:         "data/simulated/zymo_d6306_train"
+test_dir:          "data/simulated/zymo_d6306_test"
+strains_dir:       "data/reference/mock_community/zymo_d6306"
+species_ref_fasta: "data/reference/consensus/zymo_d6306/species_ref.fasta"
+
+# ── Community ─────────────────────────────────────────────────────────────────
+K: 8
+
+# Order is frozen: mapping.tsv and the released checkpoint encode it.
+taxonomy_to_idx:
+  "Listeria monocytogenes":  0
+  "Pseudomonas aeruginosa":  1
+  "Bacillus subtilis":       2
+  "Escherichia coli":        3
+  "Salmonella enterica":     4
+  "Lactobacillus fermentum": 5
+  "Enterococcus faecalis":   6
+  "Staphylococcus aureus":   7
+
+# Consensus length of each species, in bases (divided by k at load time).
+species_lengths:
+  "Listeria monocytogenes":  1552
+  "Pseudomonas aeruginosa":  1526
+  "Bacillus subtilis":       1558
+  "Escherichia coli":        1542
+  "Salmonella enterica":     1534
+  "Lactobacillus fermentum": 1568
+  "Enterococcus faecalis":   1562
+  "Staphylococcus aureus":   1556

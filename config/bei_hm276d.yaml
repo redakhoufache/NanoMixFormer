@@ -1,0 +1,61 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# bei_hm276d.yaml — BEI Resources Microbial Mock Community B (HM-276D)
+# Twenty bacterial strains, equimolar rRNA operon counts (5% each).
+# References extracted from the NCBI annotation of the 20 reference genomes.
+# Schaalia odontolytica ATCC 17929 substitutes the BEI strain 1A.21, whose
+# only assembly is an unretrievable WGS master record.
+# ──────────────────────────────────────────────────────────────────────────────
+base: base.yaml
+
+run_name: "bei_hm276d"
+train_dir:         "data/simulated/bei_hm276d_train"
+test_dir:          "data/simulated/bei_hm276d_test"
+strains_dir:       "data/reference/mock_community/bei_hm276d"
+species_ref_fasta: "data/reference/consensus/bei_hm276d/species_ref.fasta"
+
+# ── Community ─────────────────────────────────────────────────────────────────
+K: 20
+
+taxonomy_to_idx:
+  "Acinetobacter baumannii":    0
+  "Bacillus cereus":            1
+  "Bacteroides vulgatus":       2
+  "Clostridium beijerinckii":   3
+  "Cutibacterium acnes":        4
+  "Deinococcus radiodurans":    5
+  "Enterococcus faecalis":      6
+  "Escherichia coli":           7
+  "Helicobacter pylori":        8
+  "Lactobacillus gasseri":      9
+  "Listeria monocytogenes":     10
+  "Neisseria meningitidis":     11
+  "Pseudomonas aeruginosa":     12
+  "Rhodobacter sphaeroides":    13
+  "Schaalia odontolytica":      14
+  "Staphylococcus aureus":      15
+  "Staphylococcus epidermidis": 16
+  "Streptococcus agalactiae":   17
+  "Streptococcus mutans":       18
+  "Streptococcus pneumoniae":   19
+
+species_lengths:
+  "Acinetobacter baumannii":    1529
+  "Bacillus cereus":            1551
+  "Bacteroides vulgatus":       1528
+  "Clostridium beijerinckii":   1512
+  "Cutibacterium acnes":        1525
+  "Deinococcus radiodurans":    1502
+  "Enterococcus faecalis":      1561
+  "Escherichia coli":           1542
+  "Helicobacter pylori":        1501
+  "Lactobacillus gasseri":      1573
+  "Listeria monocytogenes":     1546
+  "Neisseria meningitidis":     1541
+  "Pseudomonas aeruginosa":     1536
+  "Rhodobacter sphaeroides":    1467
+  "Schaalia odontolytica":      1540
+  "Staphylococcus aureus":      1552
+  "Staphylococcus epidermidis": 1551
+  "Streptococcus agalactiae":   1549
+  "Streptococcus mutans":       1557
+  "Streptococcus pneumoniae":   1546
