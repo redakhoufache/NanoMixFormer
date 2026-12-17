@@ -19,10 +19,10 @@ def plot_latent(proj, groups, labels, out_path):
             mask = groups == k
             if mask.any():
                 ax.scatter(p[mask, 0], p[mask, 1], s=max(6, 8000 / len(p)), alpha=0.7, color=cmap(i / len(labels)),
-                           label=f"{k} {labels[k]} ({mask.sum()})")
+                           label=f"{labels[k]}")
         ax.set_title(f"{name}, {len(p)} reads")
         ax.axis("off")
-    axes[0, -1].legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8, markerscale=3)
+    axes[0, -1].legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8, markerscale=1.5)
     plt.tight_layout()
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
