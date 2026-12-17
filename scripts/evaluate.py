@@ -16,6 +16,7 @@ from nanomixformer import NanoMixFormer  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True, help="Pretrained model, e.g. zymo_d6306")
 ap.add_argument("--data", required=True, help="Directory holding bad.fastq and mapping.tsv")
+ap.add_argument("--title", required=True, help="Figure title and file name, e.g. MOCK1")
 args = ap.parse_args()
 
 start = time.perf_counter()
@@ -47,4 +48,4 @@ print(pd.Series({"precision": precision, "recall": recall, "F1": 2 * precision *
                  "NMI": normalized_mutual_info_score(truth.species_idx, cluster),
                  "ACC": table[rows, cols].sum() / len(cluster),
                  "runtime_s": runtime}).round(4))
-plot_latent(project(z), cluster, dict(enumerate(taxa)), f"figures/{Path(args.data).name}_latent.png")
+plot_latent(project(z), cluster, dict(enumerate(taxa)), f"figures/{args.title.lower()}_latent.png", args.title)
