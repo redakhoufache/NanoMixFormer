@@ -1,6 +1,5 @@
 import argparse
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
@@ -16,14 +15,11 @@ from nanomixformer import NanoMixFormer  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True, help="Pretrained model, e.g. zymo_d6306")
 ap.add_argument("--data", required=True, help="Directory holding bad.fastq and mapping.tsv")
-ap.add_argument("--title", required=True, help="Figure title and file name, e.g. MOCK1")
 args = ap.parse_args()
 
-start = time.perf_counter()
 model = NanoMixFormer.from_pretrained(args.name)
 read_ids, probs, z = model.predict(args.data)
 taxa = [h[0] if h else "Unassigned" for h in model.taxonomy()]
-runtime = time.perf_counter() - start
 
 truth = pd.read_csv(f"{args.data}/mapping.tsv", sep="\t", index_col="read_id").loc[read_ids]
 truth_species = truth.species_name.str.replace("_", " ")
@@ -46,6 +42,5 @@ print(pd.Series({"precision": precision, "recall": recall, "F1": 2 * precision *
                  "MAE": error.abs().mean(), "RMSE": np.sqrt((error ** 2).mean()),
                  "ARI": adjusted_rand_score(truth.species_idx, cluster),
                  "NMI": normalized_mutual_info_score(truth.species_idx, cluster),
-                 "ACC": table[rows, cols].sum() / len(cluster),
-                 "runtime_s": runtime}).round(4))
-plot_latent(project(z), cluster, dict(enumerate(taxa)), f"figures/{args.title.lower()}_latent.png", args.title)
+                 "ACC": table[rows, cols].sum() / len(cluster)}).round(4))
+plot_latent(project(z), cluster, dict(enumerate(taxa)), f"{args.data}_latent.png")
