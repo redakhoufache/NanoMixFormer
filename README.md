@@ -121,6 +121,8 @@ python scripts/evaluate.py --name bei_hm276d --data results/mock2
 
 MAE and RMSE are in percentage points.
 
+The pretrained models ship with a small BLAST database restricted to the species of each community, so that the example runs without an external download. In the paper, the representative sequences are instead labelled against the default database of Emu (49,243 16S rRNA sequences from 17,556 species), the same database given to the other methods.
+
 t-SNE of the latent means `z`, colored by the BLAST taxonomy of the cluster of each read:
 
 ![MOCK1 latent space](figures/mock1_latent.png)
