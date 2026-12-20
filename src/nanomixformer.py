@@ -54,16 +54,16 @@ class NanoMixFormer(nn.Module):
         return {"logits_x": self.decoder(z, length), "mu_z": mu_z,
                 "log_var_z": log_var_z, "logits_c": logits_c}
 
-    def compute_loss(self, out, targets, y_label, beta, lambda_taxo, lambda_align=1.0):
+    def compute_loss(self, out, targets, y_label, beta, lambda_cls, lambda_align=1.0):
         logits = out["logits_x"]
         L_recon = F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1),
                                   ignore_index=0)
         L_kl = self.gmm.kl_divergence(out["mu_z"], out["log_var_z"], out["logits_c"])
-        L_taxo = F.cross_entropy(out["logits_c"], y_label)
+        L_cls = F.cross_entropy(out["logits_c"], y_label)
         log_gamma = self.gmm.log_responsibilities(out["mu_z"])
         L_align = F.nll_loss(log_gamma - log_gamma.logsumexp(-1, keepdim=True), y_label)
-        return {"L_total": L_recon + beta * L_kl + lambda_taxo * L_taxo + lambda_align * L_align,
-                "L_recon": L_recon, "L_kl": L_kl, "L_taxo": L_taxo, "L_align": L_align}
+        return {"L_total": L_recon + beta * L_kl + lambda_cls * L_cls + lambda_align * L_align,
+                "L_recon": L_recon, "L_kl": L_kl, "L_cls": L_cls, "L_align": L_align}
 
     @torch.no_grad()
     def generate_consensus(self, k, reverse_vocab):

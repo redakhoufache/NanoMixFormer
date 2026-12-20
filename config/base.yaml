@@ -31,8 +31,8 @@ grad_clip:    1.0
 beta_max:                 0.5
 beta_cycle_steps:         4200
 beta_warmup_steps:        2100
-lambda_taxo_max:          1.0
-lambda_taxo_warmup_steps: 4200
+lambda_cls_max:          1.0
+lambda_cls_warmup_steps: 4200
 
 # Monitoring
 log_every:           50

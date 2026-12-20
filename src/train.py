@@ -11,7 +11,7 @@ from vocab import detokenize
 
 logger = logging.getLogger(__name__)
 
-LOSSES = ["L_total", "L_recon", "L_kl", "L_taxo", "L_align"]
+LOSSES = ["L_total", "L_recon", "L_kl", "L_cls", "L_align"]
 
 
 class Trainer:
@@ -36,8 +36,8 @@ class Trainer:
         return c["beta_max"] * min(1.0, (self.global_step % c["beta_cycle_steps"])
                                    / max(c["beta_warmup_steps"], 1))
 
-    def _lambda_taxo(self):
-        m, w = self.cfg["lambda_taxo_max"], self.cfg["lambda_taxo_warmup_steps"]
+    def _lambda_cls(self):
+        m, w = self.cfg["lambda_cls_max"], self.cfg["lambda_cls_warmup_steps"]
         return min(m, m * self.global_step / w) if w else m
 
     def _to_device(self, batch):
@@ -47,7 +47,7 @@ class Trainer:
     def _step(self, batch):
         out = self.model(batch["x"], batch["qualities"], batch["padding_mask"], batch["targets"].size(1))
         losses = self.model.compute_loss(out, batch["targets"], batch["y_label"],
-                                         self._beta(), self._lambda_taxo(), self.cfg.get("lambda_align", 1.0))
+                                         self._beta(), self._lambda_cls(), self.cfg.get("lambda_align", 1.0))
         return out, losses
 
     def _train_epoch(self):
@@ -68,7 +68,7 @@ class Trainer:
             if self.global_step % self.cfg["log_every"] == 0:
                 logger.info(f"epoch {self.epoch:03d} | step {self.global_step:06d} | "
                             + " ".join(f"{c}={losses[c].item():.4f}" for c in LOSSES)
-                            + f" | beta={self._beta():.4f} lambda={self._lambda_taxo():.4f}")
+                            + f" | beta={self._beta():.4f} lambda={self._lambda_cls():.4f}")
         return {c: v / len(self.train_loader) for c, v in totals.items()}
 
     @torch.no_grad()
